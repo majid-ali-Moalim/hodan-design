@@ -562,7 +562,24 @@ v12LoginForm.onsubmit=async e=>{
  try{if(v12LoginCard.querySelector('#v12Remember').checked)localStorage.setItem('hodan-v12-email',email);else localStorage.removeItem('hodan-v12-email')}catch(storageError){showV12Toast('Email preference could not be saved in browser storage.')}
  role=accountRole;v12UserEmail=email;applyRole();document.querySelector('.username').textContent=roleLabel(role);document.querySelector('.avatar').textContent=role==='HR'?'HR':role.slice(0,2).toUpperCase();submit.disabled=false;submit.textContent='Sign in';showV12Toast(`Welcome to the ${roleLabel(role)} demo workspace.`);
 };
-const v12Signout=document.createElement('button');v12Signout.type='button';v12Signout.id='v12Signout';v12Signout.className='v12-iconButton';v12Signout.textContent='Sign out';v12Signout.onclick=()=>{gate.classList.remove('hidden');document.body.classList.add('locked');v12LoginCard.querySelector('#v12Password').value='';v12LoginCard.querySelector('#v12LoginError').textContent='';v12LoginCard.querySelector('#v12Email').value=v12UserEmail||'admin@hodanhospital.com';v12LoginCard.querySelector('#v12Email').focus()};
+const v12Signout=document.createElement('button');v12Signout.type='button';v12Signout.id='v12Signout';v12Signout.className='v12-iconButton';v12Signout.textContent='Sign out';v12Signout.onclick=()=>{
+ document.querySelectorAll('.v12-overlay').forEach(overlay=>overlay.remove());
+ document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
+ document.getElementById('assist')?.classList.add('hidden');
+ let rememberedEmail='';
+ try{rememberedEmail=localStorage.getItem('hodan-v12-email')||''}catch(error){showV12Toast('Could not read the remembered email preference from browser storage.')}
+ gate.classList.remove('hidden');document.body.classList.add('locked');
+ role='Administrator';v12UserEmail='';
+ document.querySelector('.username').textContent='Administrator';document.querySelector('.avatar').textContent='AD';
+ v12LoginCard.querySelector('#v12Password').value='';
+ v12LoginCard.querySelector('#v12LoginError').textContent='';
+ v12LoginCard.querySelector('#v12Email').value=rememberedEmail;
+ v12LoginCard.querySelector('#v12Remember').checked=Boolean(rememberedEmail);
+ const accountMenu=document.getElementById('accountMenuPanel'),accountToggle=document.getElementById('accountToggle');
+ if(accountMenu)accountMenu.hidden=true;
+ if(accountToggle)accountToggle.setAttribute('aria-expanded','false');
+ v12LoginCard.querySelector('#v12Email').focus();
+};
 const v12OldRoleSwitch=document.getElementById('roleSwitch');
 if(v12OldRoleSwitch){v12OldRoleSwitch.textContent='Sign out';v12OldRoleSwitch.onclick=()=>v12Signout.click()}else document.querySelector('.right').append(v12Signout);
 function v12VisibleRecords(){
