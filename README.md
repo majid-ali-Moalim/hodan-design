@@ -21,6 +21,7 @@ Use `123` for all four accounts. Invalid addresses or passwords are rejected by 
 - Preserved V9 module catalog and navigation, with additional modules and functional submenus.
 - Executive and role-specific dashboards with date filters, calculated indicators, charts, quick actions, and recent records.
 - Browser-local fictional records, including 150 patients, 200 appointments, 150 encounters, 100 laboratory orders/results, 60 imaging orders/reports, 110 chargeable beds, 200 invoices, 150 payments, 100 inventory items, 50 purchase orders, 50 employees, 100 attendance records, 40 leave requests, 50 salary slips, 50 satisfaction surveys, 30 complaints, and 50 tasks.
+- Expandable module-to-page-to-form navigation, dashboard module details, and dedicated page views with related forms and records.
 - Module workspaces, searchable/filterable/sortable lists, pagination, card/calendar views, bulk status actions, record creation/editing, activity history, comments, and workflow transitions.
 - Report center with clinical, financial, inventory, HR, and administration reports; report filters, drill-down, CSV/Excel exports, and print/PDF preview.
 - Branded print sheets with the hospital logo, slogan, reference, status, signature area, and a clinical-use disclaimer.
@@ -79,6 +80,7 @@ Records and preferences are stored in the browser's local storage (with a sessio
 
 - Both embedded JavaScript blocks pass Node.js syntax compilation.
 - Browser checks covered valid sign-in for all four accounts, invalid sign-in, role-specific module visibility, global search, patient record creation, list filtering, status transition, report filtering/results, complaint comments, theme switching, and local persistence.
+- Navigation checks covered the styled dashboard header, opening module and record details, expanding nested page/form menus, and global search for workspaces, pages, reports, and records.
 - The fictional dataset is seeded once with approximately 1,975 records; subsequent page reloads do not reseed duplicates.
 - `git diff --check` passes.
 

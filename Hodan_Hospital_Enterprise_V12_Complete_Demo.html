@@ -170,6 +170,23 @@ const themeButtons=[];function theme(mode){document.documentElement.dataset.them
 const v12Style=document.createElement('style');v12Style.textContent=`
 .v12-login{max-width:520px!important}.v12-login .roleChoices{display:none!important}.v12-login form{display:grid;gap:12px}.v12-login .loginField{display:grid;gap:6px;color:#34485c;font-weight:700;font-size:13px}.v12-login .loginField input{padding:12px;border:1px solid #dce3eb;border-radius:8px;font:inherit}.v12-password{display:flex;gap:8px}.v12-password input{flex:1;min-width:0}.v12-password button,.v12-iconButton{border:1px solid #dce3eb;background:white;border-radius:7px;padding:8px 11px;cursor:pointer;color:#3B4449}.v12-error{min-height:20px;color:#b42318;font-size:13px}.v12-demo{font-size:12px;color:#64748b;border-top:1px solid #e8edf2;padding-top:12px}.v12-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}.v12-toolbar input,.v12-toolbar select{border:1px solid #dce3eb;border-radius:7px;padding:9px;background:white;color:#29343a}.v12-kpi{cursor:pointer}.v12-kpi:hover{border-color:#F19F21}.v12-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.v12-card{background:white;border:1px solid #e2e8ef;border-radius:12px;padding:16px}.v12-list table{min-width:760px}.v12-list td{vertical-align:middle}.v12-page{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin:12px 0}.v12-page button,.v12-viewToggle{border:1px solid #dce3eb;background:white;border-radius:6px;padding:7px 10px;cursor:pointer}.v12-badge{display:inline-block;border-radius:20px;padding:4px 8px;background:#eef2f6;font-size:11px;font-weight:700}.v12-badge.good{background:#e5f4ec;color:#176849}.v12-badge.warn{background:#fff3dc;color:#8a5813}.v12-badge.bad{background:#fde8e7;color:#a52a23}.v12-chat{max-height:300px;overflow:auto;background:#f7f9fb;padding:12px;border-radius:8px}.v12-message{padding:9px 11px;margin:7px 0;border-radius:9px;background:#fff;border:1px solid #e5e9ef}.v12-message small{display:block;color:#718093;margin-top:5px}.v12-overlay{position:fixed;inset:0;background:#142538cc;z-index:200;display:grid;place-items:center;padding:20px}.v12-overlay>section{width:min(900px,96vw);max-height:90vh;overflow:auto;background:white;color:#29343a;border-radius:16px;padding:24px}.v12-toast{position:fixed;right:20px;top:85px;z-index:300;background:#26353b;color:white;padding:12px 16px;border-radius:8px;box-shadow:0 6px 24px #0002}.v12-workflow{display:flex;gap:7px;flex-wrap:wrap}.v12-workflow span{padding:8px 10px;border:1px solid #dce3eb;border-radius:7px;background:#f7f9fb;font-size:12px}.v12-tableWrap{overflow:auto}.v12-chart{margin:12px 0}.v12-empty{padding:18px;color:#718093;background:#f8fafc;border-radius:8px}.v12-hidden{display:none!important}.v12-fav{width:auto!important;min-width:30px!important;padding:5px!important;margin:6px 0!important;font-size:15px!important}.collapsed .v12-fav{display:none!important}html[data-theme=dark] .v12-card,html[data-theme=dark] .v12-overlay>section,html[data-theme=dark] .v12-message{background:#293238;color:#edf2f4;border-color:#46535b}html[data-theme=dark] .v12-toolbar input,html[data-theme=dark] .v12-toolbar select,html[data-theme=dark] .v12-viewToggle,html[data-theme=dark] .v12-page button,html[data-theme=dark] .v12-password button{background:#36434a;color:#edf2f4;border-color:#46535b}html[data-theme=dark] .v12-login .loginField{color:#d7e0e5}html[data-theme=dark] .v12-demo{color:#b9c6cc}@media(max-width:760px){.v12-grid{grid-template-columns:1fr}.v12-overlay{padding:8px}.v12-overlay>section{padding:15px}}
 `;document.head.append(v12Style);
+const v12LayoutStyle=document.createElement('style');v12LayoutStyle.textContent=`
+body.v12-dashboard .content>.heading{align-items:center;margin:10px 0 20px;padding:18px 22px;background:linear-gradient(115deg,#fff,#f7f9fb);color:#29343a;border:1px solid #e1e7ed;border-left:4px solid #F19F21;border-radius:12px;box-shadow:0 4px 16px #3B444908}
+body.v12-dashboard .content>.heading h1{color:#29343a;font-size:clamp(23px,3vw,31px);letter-spacing:-.4px}
+body.v12-dashboard .content>.heading p{color:#64748b;margin:5px 0 0}
+body.v12-dashboard .content>.heading .tag{background:#eef2f6;color:#475569;border-color:#e1e7ed}
+.nav .subnav details{margin:5px 0;border:1px solid #ffffff20;border-radius:7px;padding:5px 7px}
+.nav .subnav details>summary{cursor:pointer;color:#f1f5fa;font-size:12px;font-weight:750;list-style-position:inside;padding:6px}
+.nav .subnav .v12-navChildren{display:grid;gap:2px;padding:4px 0 2px 10px}
+.nav .subnav .v12-navChildren button{padding-left:12px!important;border-left:2px solid #F19F2150}
+.nav .subnav button.v12-selected-page{color:#263746!important;background:#ffc36b!important}
+.v12-openLabel{display:block;margin-top:8px;color:#8a540b;font-weight:750}
+html[data-theme=dark] .v12-openLabel{color:#ffc36b}
+html[data-theme=dark] body.v12-dashboard .content>.heading{background:linear-gradient(115deg,#293238,#303b41);color:#edf2f4;border-color:#46535b;border-left-color:#F19F21}
+html[data-theme=dark] body.v12-dashboard .content>.heading h1,html[data-theme=dark] body.v12-dashboard .content>.heading p{color:#edf2f4}
+html[data-theme=dark] body.v12-dashboard .content>.heading .tag{background:#36434a;color:#d7e0e5;border-color:#46535b}
+`;document.head.append(v12LayoutStyle);
+const v12BasePage=page;page=function(title,subtitle){document.body.classList.remove('v12-dashboard');v12BasePage(title,subtitle)};
 document.title='Hodan Hospital | Enterprise V12 Complete Demo';
 gate.querySelectorAll('.intro *').forEach(el=>{if(!el.children.length&&/EXECUTIVE DEMONSTRATION\s*\/\s*V9/i.test(el.textContent))el.textContent='EXECUTIVE DEMONSTRATION / V12';});
 const roleLabel=r=>r==='HR'?'Human Resources':r;
@@ -462,14 +479,16 @@ function openV12Notifications(){
 function v12GlobalSearch(query){
  const result=query.trim().toLowerCase(),visible=v12VisibleRecords();if(!result)return[];
  const moduleHits=groups.flatMap(([category,items])=>items.filter(([name])=>allowed(name)&&name.toLowerCase().includes(result)).map(([name])=>({type:'Workspace',name,category})));
- const formHits=groups.flatMap(([,items])=>items.filter(([name])=>allowed(name)).flatMap(([name])=>menus(name).filter(x=>x.toLowerCase().includes(result)).map(form=>({type:'Function',name,form}))));
+ const formHits=groups.flatMap(([,items])=>items.filter(([name])=>allowed(name)).flatMap(([name])=>v12ModuleFormNames(name).filter(form=>form.toLowerCase().includes(result)).map(form=>({type:'Form',name,module:name,form}))));
+ const pageHits=groups.flatMap(([,items])=>items.filter(([name])=>allowed(name)).flatMap(([name])=>menus(name).filter(label=>!v12ModuleFormNames(name).includes(label)&&label.toLowerCase().includes(result)).map(label=>({type:'Page',name,module:name,page:label}))));
+ const reportHits=Object.entries(v12Reports).flatMap(([category,names])=>names.filter(name=>name.toLowerCase().includes(result)).map(name=>({type:'Report',name,category})));
  const recordHits=visible.filter(r=>JSON.stringify(r).toLowerCase().includes(result)).slice(0,30).map(r=>({type:'Record',name:r.form,form:r.id,record:r}));
- return [...moduleHits,...formHits,...recordHits].slice(0,50);
+ return [...moduleHits.slice(0,6),...formHits.slice(0,10),...pageHits.slice(0,8),...reportHits.slice(0,8),...recordHits.slice(0,18)];
 }
 function showV12Search(query){
  let panel=document.getElementById('v12SearchPanel');if(!panel){panel=document.createElement('div');panel.id='v12SearchPanel';panel.className='v12-overlay';panel.innerHTML='<section><div class="tools"><h2 style="margin-right:auto">Global search</h2><button class="action secondary" id="v12CloseSearch">Close</button></div><div id="v12SearchResults"></div></section>';document.body.append(panel);panel.querySelector('#v12CloseSearch').onclick=()=>panel.remove();panel.onclick=e=>{if(e.target===panel)panel.remove()}}
- const hits=v12GlobalSearch(query);panel.querySelector('#v12SearchResults').innerHTML=hits.length?`<div class="v12-grid">${hits.map((h,i)=>`<button class="v12-card" data-search-hit="${i}"><span class="v12-badge">${esc(h.type)}</span><b>${esc(h.name)}</b><p>${esc(h.form||h.category||'Open workspace')}</p></button>`).join('')}</div>`:'<p class="v12-empty">No matching modules, functions, or visible records.</p>';
- panel.querySelectorAll('[data-search-hit]').forEach(b=>b.onclick=()=>{const h=hits[Number(b.dataset.searchHit)];panel.remove();if(h.type==='Record')viewRecord(h.record);else workbench(h.name,h.type==='Function'?h.form:'Overview')});
+ const hits=v12GlobalSearch(query);panel.querySelector('#v12SearchResults').innerHTML=hits.length?`<div class="v12-grid">${hits.map((h,i)=>`<button class="v12-card" data-search-hit="${i}"><span class="v12-badge">${esc(h.type)}</span><b>${esc(h.name)}</b><p>${esc(h.form||h.page||h.category||'Open workspace')}</p></button>`).join('')}</div>`:'<p class="v12-empty">No matching modules, pages, forms, reports, or visible records.</p>';
+ panel.querySelectorAll('[data-search-hit]').forEach(b=>b.onclick=()=>{const h=hits[Number(b.dataset.searchHit)];panel.remove();if(h.type==='Record')viewRecord(h.record);else if(h.type==='Report')workbench('All records',h.name);else if(h.type==='Form')workbench(h.module,h.form);else if(h.type==='Page')v12OpenSubmenu(h.module,h.page);else workbench(h.name,'Overview')});
 }
 function v12Ask(question){
  const q=question.toLowerCase(),all=v12VisibleRecords(),invoices=all.filter(r=>r.form==='Sales Invoice'),payments=all.filter(r=>r.form==='Payment Entry'),beds=all.filter(r=>r.form==='Bed Allocation'&&r.values.Chargeable==='Yes'),lab=all.filter(r=>r.form==='Laboratory Result'&&r.status==='Pending Validation'),items=all.filter(r=>r.form==='Item'&&(Number(r.values['Quantity on hand'])||0)<=(Number(r.values['Reorder level'])||0)),complaints=all.filter(r=>r.form==='Patient Complaint'&&!['Resolved','Closed'].includes(r.status)),tasks=all.filter(r=>r.form==='Task Assignment'&&!['Completed','Closed'].includes(r.status));
@@ -514,6 +533,7 @@ function v12BarChart(rows,title,groupKey='Department'){
 function v12DateFilter(rows,from,to){return rows.filter(r=>(!from||r.date>=from)&&(!to||r.date<=to))}
 function v12Kpi(label,value,detail,route='Reports'){return `<button class="metric v12-kpi" data-v12-route="${esc(route)}"><small>${esc(label)}</small><strong>${esc(value)}</strong><small>${esc(detail)}</small></button>`}
 function renderHome(){
+ document.body.classList.add('v12-dashboard');
  const all=v12VisibleRecords(),appointments=v12RowsByForm(['Patient Appointment']),encounters=v12RowsByForm(['Patient Encounter']),patients=v12RowsByForm(['Patient Registration']),labs=v12RowsByForm(['Laboratory Order']),labResults=v12RowsByForm(['Laboratory Result']),radiology=v12RowsByForm(['Radiology Order']),inpatients=v12RowsByForm(['Inpatient Record']),beds=v12RowsByForm(['Bed Allocation']),invoices=v12RowsByForm(['Sales Invoice']),payments=v12RowsByForm(['Payment Entry']),items=v12RowsByForm(['Item']),employees=v12RowsByForm(['Employee']),attendance=v12RowsByForm(['Employee Attendance']),leave=v12RowsByForm(['Leave Application']),salary=v12RowsByForm(['Salary Slip']),complaints=v12RowsByForm(['Patient Complaint']),tasks=v12RowsByForm(['Task Assignment']),maintenance=v12RowsByForm(['Maintenance Request']);
  const from=document.getElementById('v12DashFrom')?.value||'',to=document.getElementById('v12DashTo')?.value||'';
  const period=rows=>v12DateFilter(rows,from,to),pInvoices=period(invoices),pPayments=period(payments),pAppointments=period(appointments),pEncounters=period(encounters);
@@ -694,6 +714,61 @@ function v12ModuleFormNames(name){
  if(name==='All records')return [...new Set(v12VisibleRecords().map(r=>r.form))].sort();
  return [...new Set((v12ModuleForms[name]||funcs(name)).filter(x=>!['Overview','Reports','Activity'].includes(x)))];
 }
+const v12SubmenuFormAliases={'Appointments':'Patient Appointment','Patient queue':'Patient Registration','Triage queue':'Emergency Triage','Lab orders':'Laboratory Order','Sample collection':'Laboratory Order','Result entry':'Laboratory Result','Pending validation':'Laboratory Result','Released results':'Laboratory Result','Imaging orders':'Radiology Order','Reports':'Reports','Stock balance':'Item','Stock movements':'Stock Entry','Attendance':'Employee Attendance','Recruitment':'Job Applicant'};
+function v12ResolveForm(module,label){
+ const forms=v12ModuleFormNames(module);
+ if(forms.includes(label))return label;
+ const alias=v12SubmenuFormAliases[label]||aliases[label];
+ if(alias&&forms.includes(alias))return alias;
+ const normalized=value=>value.toLowerCase().replace(/[^a-z0-9]/g,'');
+ return forms.find(form=>normalized(form)===normalized(label))||null;
+}
+function v12OpenSubmenu(module,label){
+ if(label==='Overview'||label==='Reports'||label==='Activity'){workbench(module,label);return}
+ const form=v12ResolveForm(module,label);
+ if(form){workbench(module,form);return}
+ const forms=v12ModuleFormNames(module),words=label.toLowerCase().split(/[^a-z0-9]+/).filter(word=>word.length>3);
+ const related=forms.filter(form=>words.some(word=>form.toLowerCase().includes(word)));
+ v12RenderSubmenuPage(module,label,related.length?related:forms);
+}
+function v12RenderSubmenuPage(module,label,forms){
+ const rows=v12VisibleRecords().filter(record=>record.module===module&&forms.includes(record.form)).sort((a,b)=>(b.updated||'').localeCompare(a.updated||''));
+ page(`${module} / ${label}`,'Page details, related forms, and local demonstration records.');
+ v12UpdateNav(module,label);
+ detail.innerHTML=`<div class="notice">${esc(module)} / ${esc(label)} · Fictional local data only</div><div class="tools"><button class="action secondary" id="v12SubmenuBack">Back to ${esc(module)}</button></div><div class="v12-grid">${forms.map(form=>`<section class="v12-card"><h3>${esc(form)}</h3><p>${v12VisibleRecords().filter(record=>record.module===module&&record.form===form).length} related records</p><div class="tools"><button class="action" data-submenu-open="${esc(form)}">Open details</button><button class="action secondary" data-submenu-create="${esc(form)}">Create record</button></div></section>`).join('')||'<p class="v12-empty">No forms are configured for this page yet.</p>'}</div><h2 class="section">Recent related records</h2>${v12Table(rows.slice(0,20))}`;
+ detail.querySelector('#v12SubmenuBack').onclick=()=>workbench(module,'Overview');
+ detail.querySelectorAll('[data-submenu-open]').forEach(button=>button.onclick=()=>workbench(module,button.dataset.submenuOpen));
+ detail.querySelectorAll('[data-submenu-create]').forEach(button=>button.onclick=()=>editor(module,button.dataset.submenuCreate));
+ v12BindTable(detail,rows);
+}
+function v12BuildNestedNavigation(){
+ document.querySelectorAll('.module-wrap').forEach(w=>{
+  const module=w.dataset.module,sub=w.querySelector('.subnav'),forms=v12ModuleFormNames(module),formSet=new Set(forms);
+  Array.from(sub.querySelectorAll(':scope > button')).forEach(button=>{if(formSet.has(button.textContent.trim()))button.remove();else button.onclick=()=>v12OpenSubmenu(module,button.textContent.trim())});
+  const nested=document.createElement('details');nested.className='v12-navNested';nested.dataset.navModule=module;
+  const summary=document.createElement('summary');summary.textContent=`Pages and forms (${forms.length})`;
+  const children=document.createElement('div');children.className='v12-navChildren';
+  forms.forEach(form=>{const button=document.createElement('button');button.type='button';button.textContent=form;button.dataset.navPage=form;button.onclick=()=>workbench(module,form);children.append(button)});
+  nested.append(summary,children);sub.append(nested);
+ });
+}
+v12BuildNestedNavigation();
+filter.oninput=()=>{
+ const query=filter.value.toLowerCase().trim();
+ document.querySelectorAll('.category').forEach(category=>{
+  let any=false;
+  category.querySelectorAll('.module-wrap').forEach(w=>{
+   const module=w.dataset.module,forms=v12ModuleFormNames(module),matchesModule=!query||module.toLowerCase().includes(query)||menus(module).some(item=>item.toLowerCase().includes(query))||forms.some(form=>form.toLowerCase().includes(query));
+   const sub=w.querySelector('.subnav'),nested=sub.querySelector('details');
+   w.classList.toggle('hidden',!matchesModule);any=any||matchesModule;
+   sub.classList.toggle('hidden',!query);
+   if(nested)nested.open=!!query&&forms.some(form=>form.toLowerCase().includes(query));
+  });
+  category.classList.toggle('hidden',!any);
+  category.querySelector('.category-items').classList.toggle('hidden',!query);
+  category.querySelector('.group').classList.toggle('open',!!query&&any);
+ });
+};
 function v12OpenReportCenter(){
  page('Reporting Center','Reports are calculated from authorized fictional demonstration records.');
  detail.innerHTML=`<div class="notice">Select a report to filter, drill into records, export data, or open a print preview. Report values are not live hospital data.</div><div class="v12-grid">${Object.entries(v12Reports).map(([category,names])=>`<section class="v12-card"><h2>${esc(category)}</h2>${names.map(name=>`<button class="action secondary" style="margin:4px" data-v12-report="${esc(name)}">${esc(name)}</button>`).join('')}</section>`).join('')}</div>`;
@@ -724,8 +799,9 @@ function v12RenderOverview(module){
  const rows=v12VisibleRecords().filter(r=>r.module===module),open=rows.filter(r=>!['Completed','Closed','Resolved','Paid','Cancelled','Rejected','Discharged'].includes(r.status)).length,completed=rows.length-open,deptCounts=rows.filter(r=>r.values.Department||r.values.Ward);
  const forms=v12ModuleFormNames(module),steps=workflow[module]||'Review assigned work|Process according to approved procedure|Verify and close';
  page(module,`Dedicated module workspace · ${roleLabel(role)} · ${rows.length} visible records`);
+ v12UpdateNav(module,'Overview');
  const favorite=v12Favorites.includes(module);
- detail.innerHTML=`<div class="notice">${esc(module)} workspace · Local fictional data · No production transactions</div><div class="tools"><button class="action secondary" id="v12Favorite">${favorite?'★ Remove favorite':'☆ Add favorite'}</button><button class="action secondary" id="v12ModuleReport">Open module report</button><button class="action secondary" id="v12ModuleNew">Create record</button><button class="action secondary" id="v12Back">Back</button></div><div class="v12-grid"><div class="metric"><small>Total records</small><strong>${rows.length}</strong><small>Visible in this module</small></div><div class="metric"><small>Open / pending</small><strong>${open}</strong><small>Requires follow-up</small></div><div class="metric"><small>Completed / resolved</small><strong>${completed}</strong><small>Terminal statuses</small></div><div class="metric"><small>Departments represented</small><strong>${new Set(deptCounts.map(r=>r.values.Department||r.values.Ward)).size}</strong><small>From linked records</small></div></div><h2 class="section">Work functions</h2><div class="v12-grid">${forms.map(f=>`<button class="v12-card" data-v12-form="${esc(f)}"><b>${esc(f)}</b><p>Open the functional list, create records, review status and print.</p><span class="v12-badge">${v12VisibleRecords().filter(r=>r.form===f&&r.module===module).length} records</span></button>`).join('')}</div><div class="v12-grid"><div class="v12-card"><h3>Module activity</h3>${v12BarChart(rows,`${module} records by status`,'status')}</div>${v12WorkflowPanel(module,rows)}</div><div class="v12-card"><h3>Pending tasks and recent records</h3>${v12Table(rows.slice().sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')).slice(0,8))}</div>`;
+ detail.innerHTML=`<div class="notice">${esc(module)} workspace · Local fictional data · No production transactions</div><div class="tools"><button class="action secondary" id="v12Favorite">${favorite?'★ Remove favorite':'☆ Add favorite'}</button><button class="action secondary" id="v12ModuleReport">Open module report</button><button class="action secondary" id="v12ModuleNew">Create record</button><button class="action secondary" id="v12Back">Back</button></div><div class="v12-grid"><div class="metric"><small>Total records</small><strong>${rows.length}</strong><small>Visible in this module</small></div><div class="metric"><small>Open / pending</small><strong>${open}</strong><small>Requires follow-up</small></div><div class="metric"><small>Completed / resolved</small><strong>${completed}</strong><small>Terminal statuses</small></div><div class="metric"><small>Departments represented</small><strong>${new Set(deptCounts.map(r=>r.values.Department||r.values.Ward)).size}</strong><small>From linked records</small></div></div><h2 class="section">Work functions</h2><div class="v12-grid">${forms.map(f=>`<button class="v12-card" data-v12-form="${esc(f)}"><b>${esc(f)}</b><p>Open the functional list, create records, review status and print.</p><span class="v12-badge">${v12VisibleRecords().filter(r=>r.form===f&&r.module===module).length} records</span><span class="v12-openLabel">Open details →</span></button>`).join('')}</div><div class="v12-grid"><div class="v12-card"><h3>Module activity</h3>${v12BarChart(rows,`${module} records by status`,'status')}</div>${v12WorkflowPanel(module,rows)}</div><div class="v12-card"><h3>Pending tasks and recent records</h3>${v12Table(rows.slice().sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')).slice(0,8))}</div>`;
  detail.querySelector('#v12Favorite').onclick=()=>{const i=v12Favorites.indexOf(module);if(i>=0)v12Favorites.splice(i,1);else v12Favorites.unshift(module);try{localStorage.setItem('hodan-v12-favorites',JSON.stringify(v12Favorites))}catch(error){}v12RenderOverview(module)};
  detail.querySelector('#v12ModuleReport').onclick=()=>workbench(module,'Reports');detail.querySelector('#v12ModuleNew').onclick=()=>{const f=forms[0];if(f)editor(module,f)};
  detail.querySelector('#v12Back').onclick=()=>select('Overview');
@@ -743,6 +819,7 @@ function v12RenderList(module,form,global=false){
  const all=()=>v12VisibleRecords().filter(r=>(global||r.module===module)&&(form==='All records'||r.form===form));
  let pageNo=0,pageSize=10,sortKey='date',sortDir=-1,view='list';const selected=new Set();
  page(module==='Digital forms'?'Digital forms':global?'All records':module,`${form==='All records'?'All records':form} · functional demonstration list`);
+ if(!global&&module!=='Digital forms')v12UpdateNav(module,form);
  detail.innerHTML=`<div class="notice">Fictional records only. Use filters, sorting, page controls, bulk actions and the form workflow tools below.</div><div class="tools"><button class="action" id="v12NewRecord">+ New record</button><button class="action secondary" id="v12Refresh">Refresh</button><button class="action secondary" id="v12CSV">Export CSV</button><button class="action secondary" id="v12Excel">Export Excel</button><button class="action secondary" id="v12Print">Print / save PDF</button></div><div class="v12-toolbar"><input id="v12Search" placeholder="Search reference, patient, employee or details"><label>From <input id="v12From" type="date"></label><label>To <input id="v12To" type="date"></label><label>Department <select id="v12Dept"><option value="">All departments</option></select></label><label>Doctor / employee <input id="v12Assignee" placeholder="Filter assigned staff"></label><label>Status <select id="v12Status"><option value="">All statuses</option></select></label><label>Rows <select id="v12PageSize"><option>10</option><option>25</option><option>50</option></select></label><details><summary>Columns</summary><div id="v12Columns"></div></details><div class="v12-viewToggle" role="group" aria-label="List view"><button data-v12-viewmode="list">List</button><button data-v12-viewmode="cards">Cards</button><button data-v12-viewmode="calendar">Calendar</button></div></div><div class="v12-toolbar"><label>Bulk action <select id="v12BulkAction"><option value="">Choose action</option><option>Submitted</option><option>Approved</option><option>Rejected</option><option>In Progress</option><option>Completed</option><option>Cancelled</option><option>Delete selected</option></select></label><button class="action secondary" id="v12ApplyBulk">Apply to selected</button><span id="v12SelectedCount">0 selected</span></div><div id="v12List" class="v12-list"></div>`;
  const byId=id=>detail.querySelector('#'+id),list=byId('v12List');
  byId('v12NewRecord').onclick=()=>editor(module==='All records'?'Patients':module,form==='All records'?'Patient Registration':form);
