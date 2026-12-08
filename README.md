@@ -13,7 +13,7 @@ A self-contained, browser-based hospital operations demonstration, built on the 
 | `nurse@hodanhospital.com` | Nurse |
 | `hr@hodanhospital.com` | Human Resources |
 
-Use `Demo@2026` for all four accounts. Invalid addresses or passwords are rejected by the simulated login form. Sign out to switch roles.
+Use `123` for all four accounts. Invalid addresses or passwords are rejected by the simulated login form. Sign out to switch roles.
 
 ## What is included
 
